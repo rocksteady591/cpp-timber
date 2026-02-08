@@ -1,0 +1,3 @@
+/home/rocks/games/timber/build/CMakeFiles/timber.dir
+/home/rocks/games/timber/build/CMakeFiles/edit_cache.dir
+/home/rocks/games/timber/build/CMakeFiles/rebuild_cache.dir

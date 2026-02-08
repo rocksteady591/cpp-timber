@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/rocks/games/timber/build",
+  "command": "/usr/bin/aarch64-linux-gnu-g++ -g -std=gnu++20 -o CMakeFiles/timber.dir/src/main.cpp.o -c /home/rocks/games/timber/src/main.cpp",
+  "file": "/home/rocks/games/timber/src/main.cpp",
+  "output": "CMakeFiles/timber.dir/src/main.cpp.o"
+}
+]
