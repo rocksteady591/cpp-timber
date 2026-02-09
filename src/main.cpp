@@ -2,9 +2,12 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
+#include <SFML/System/Clock.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/VideoMode.hpp>
 #include <SFML/Window/WindowStyle.hpp>
+#include <cstdlib>
+#include <ctime>
 
 int main(){
     const float TREE_POSITION_HORIZONTAL = 810;
@@ -49,10 +52,33 @@ int main(){
     float cloud1Speed = 0;
     float cloud2Speed = 0;
     float cloud3Speed = 0;
+    //clock
+    sf::Clock clock;
     while(window.isOpen()){
         if(sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)){
             window.close();
         }
+        //time
+        sf::Time dt = clock.restart();
+        //bee_settings
+        if(!bee_active){
+            srand((int)time(0));
+            bee_speed = (rand() % 200) + 200;
+            srand((int) time(0) * 10);
+            float height = (rand() % 500) + 500;
+            sprite_bee.setPosition(2000, height);
+            bee_active = true;
+        }else{
+            sprite_bee.setPosition(
+                sprite_bee.getPosition().x - 
+                (bee_speed * dt.asSeconds()),
+                sprite_bee.getPosition().y
+            );
+            if(sprite_bee.getPosition().x < -100){
+                bee_active = false;
+            }
+        }
+        //window clear
         window.clear();
         //background
         window.draw(sprite_background);
